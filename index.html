@@ -111,17 +111,18 @@ button:active{transform:translateY(1px)}
 <p>After looking at the numbers, I do not think there is one answer. The offense, defense, and roster problems overlap. EVERYTHING FREAKING SUCKS!!! Fixing only one of them probably would not have been enough.</p>
 
 <div class="sticky">note: the real stats on this page were checked on dec 20, 2026. some of the models are made up and those are labeled.</div>
-<! sticky class I made is actually rly cool !>
+<! sticky class I made is actually rly cool, did have to use AI to help me out btw !>
 
 
 <div class="box" style="padding:24px 22px 18px">
 <h2 style="font-size:23px">first, make a guess</h2>
-<p>The Eagles have played 14 games so far this season (as of Dec 20, 2026). They started the year as recent Super Bowl champions with a well known running back and quarterback. How many of those 14 games do you think they won?</p>
-<p>Move the slider before scrolling down.</p>
+<p>The Eagles have played 14 games so far this season (as of Dec 20, 2026, when I started making this, right after they lost again to the Seahawks 😭). They started the year as recent Super Bowl champions with a really good running back and quarterback. They were supposed to be major Super Bowl contendors again this year. How many of those 14 games do you think they won?</p>
+
+
 <input type="range" id="guess" min="0" max="14" value="9">
 <p class="barlabel">my guess: <span id="guessNum">9</span> wins</p>
 <button id="revealBtn" style="font-size:16px;padding:11px 20px;border-radius:9px">reveal the actual answer</button>
-<div class="verdict" id="guessOut">guess first, then click the button.</div>
+<div class="verdict" id="guessOut">Guess first, then click the button.</div>
 <p>They actually started 2-0. Then they lost seven games in a row. After that they beat the Steelers 19-16 and beat the Cowboys, so for a short time it looked like the season might turn around. Then they lost 39-38 to the Cardinals, lost 27-0 to the Colts, and lost 25-17 at home to Seattle on Dec 19. The Seattle loss officially eliminated them from the playoffs. They are last in the NFC East.</p>
 </div>
 
@@ -384,13 +385,13 @@ document.getElementById("revealBtn").onclick=()=>{
 let g=Number(s1.value)
   let msg=""
   if(g==4){
-    msg="4 wins. that is exactly right. the record is 4-10."
+    msg="4 wins. That is exactly right: the record is 4-10."
   }else if(g>8){
-      msg="the actual total is 4 wins. you guessed "+g+", which makes sense for a team that won the super bowl two years ago."
+      msg="The actual total is 4 wins. You guessed "+g+", which makes sense for a team that won the Super Bowl two years ago."
   }else if(g>4){
-    msg="close, but the actual total is lower. it is 4 wins and 10 losses, and they were eliminated from the playoffs on dec 19."
+    msg="Close, but the actual total is lower. It is 4 wins and 10 losses, and they were eliminated from the playoffs on Dec 19."
 }else{
-msg="the actual total is 4 wins, so it is slightly better than your guess."
+msg="The actual total is 4 wins, so it is slightly better than your guess."
   }
 document.getElementById("guessOut").innerHTML=msg
 }
