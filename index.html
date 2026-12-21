@@ -129,25 +129,32 @@ button:active{transform:translateY(1px)}
 </div>
 
 
-
 <div class="box box2 shifted" style="padding:14px 16px 10px;transform:rotate(.2deg)">
-  <h2 style="font-size:30px">1. the cliff</h2>
+  <h2 style="font-size:30px">1. The cliff</h2>
   <p>The drop did not happen in one offseason. Some of the warning signs were already there in 2025, even though the team was still winning. Use the slider to compare the three seasons.</p>
   <input id="yr" type="range" min="2024" max="2026" step="1" value="2024">
   <p class="barlabel">year: <span id="yrLabel">2024</span> <span id="yrNote">(14-3, super bowl champs)</span></p>
+
+
+
 
   <div class="barwrap">
     <div class="barlabel">offense yards per game: <b id="offNum">367.2</b></div>
     <div class="track"><div class="bar" id="offBar" style="width:92%"></div></div>
   </div>
   <div class="barwrap">
+
+
     <div class="barlabel">rushing yards per game: <b id="rushNum">179.3</b></div>
     <div class="track"><div class="bar yellow" id="rushBar" style="width:90%"></div></div>
   </div>
+
   <div class="barwrap">
     <div class="barlabel">yards allowed per game (smaller = better): <b id="defNum">278.4</b></div>
     <div class="track"><div class="bar bad" id="defBar" style="width:70%"></div></div>
   </div>
+
+
   <div class="verdict" id="yrOut">2024: the offense moved the ball, the run game was very strong, and the defense did not give up much. This is basically what a Super Bowl team looks like.</div>
 
   <p>In 2024 they gained 367.2 yards per game and allowed 278.4. That is a difference of almost 90 yards every week, which is about one extra touchdown drive. In 2025 the offense dropped to 311.2 yards per game and the defense allowed 314.2. At that point they were getting outgained slightly, but they were still winning because the roster was talented enough to cover some of the problems.</p>
@@ -156,64 +163,94 @@ button:active{transform:translateY(1px)}
 </div>
 
 <div class="box narrow skinny-bars">
+
 <h2 style="font-size:24px">2. Points math</h2>
+
 <p>Yards are useful, but points are more direct. This season the Eagles score 18.6 points per game, which is 29th or 30th in the league depending on the site. They allow 26.1 points per game, which is 23rd. On average, they are behind by about 7.5 points before anything unusual happens in a game.</p>
 <p>Over 14 games that is 261 points scored and 366 allowed. The difference is -105.</p>
 <p>How many extra points per game would the offense need just to break even? Drag the slider until the green bar catches the red one.</p>
 <input type="range" id="pts" min="0" max="14" step="0.5" value="0" oninput="ptsThing()">
 <p class="barlabel">extra points per game: <span id="ptsNum">0</span></p>
 <div class="barwrap">
+
+
 <div class="barlabel">eagles score: <b id="scoreNum">18.6</b> per game</div>
 <div class="track"><div class="bar" id="scoreBar" style="width:47%"></div></div>
 </div>
 <div class="barwrap">
+
 <div class="barlabel">opponents score: <b>26.1</b> per game</div>
 <div class="track"><div class="bar bad" id="scoreOpp" style="width:65%"></div></div>
 </div>
+
+
 <div class="verdict" id="ptsOut">still behind by 7.5 points per game.</div>
 <p>It takes about 7.5 extra points per game just to tie the average opponent. That would not make them good, it would make them average. And the defense allowing 26.1 is also below average, so fixing the scoring alone does not fix the other bar. Both numbers need to change.</p>
 <p class="arial">This is a pattern that shows up in most of the sections below. One number looks like the main problem until you compare it with the number next to it.</p>
 </div>
 
 
+
 <div class="box" style="background:#eef4f2;padding:20px 26px">
   <h2 style="font-size:31px">3. where did saquon go??</h2>
   <p>In the tutorial, the picture was pizzas that grow and shrink. This version uses a football that changes size based on Saquon Barkley's rushing yards. In 2024 he ran for 2,005 yards, which is a historic total. In 2025 he ran for 1,140 yards. This year he had 521 rushing yards through Week 14.</p>
   <button onclick="ballThing(2024)" style="border-radius:20px;padding:8px 18px">2024</button>
+
+
   <button class="alt" onclick="ballThing(2025)" style="font-size:12px;padding:5px 10px;border-radius:0">2025</button>
   <button onclick="ballThing(2026)" class="alt">2026</button>
+
+
   <div class="football" id="ball"></div>
   <center><span class="bignum" id="ballNum">2,005</span><br><span class="barlabel" id="ballCap">rushing yards in 2024.</span></center>
   <br>
   <p>It would be too simple to put all of this on Barkley. The team rushing numbers from section 1 went from 179.3 yards per game, to 116.9, to 92.2. The whole run game declined, not just one player. When the offensive line gets worse and the team is often losing, the running back gets fewer carries in good situations, because the offense has to throw more.</p>
   <h3 style="font-size:18px">try to fix it yourself</h3>
+
+
   <p>Pick how many carries per game he gets and his yards per carry. The model multiplies those numbers over 14 games. See how close the total gets to 2,005.</p>
   <p class="barlabel">carries per game: <span id="carrNum">14</span></p>
   <input type="range" id="carr" min="5" max="32" value="14">
+
+
   <p class="barlabel">yards per carry: <span id="ypcNum">4.0</span></p>
   <input type="range" id="ypc" min="2.5" max="6.5" step="0.1" value="4.0">
   <div class="barwrap">
+
+
     <div class="barlabel">your total over 14 games: <b id="paceNum">784</b> yards</div>
+
+
     <div class="track" style="height:30px"><div class="bar yellow" id="paceBar" style="width:39%"></div></div>
   </div>
   <div class="barwrap">
     <div class="barlabel">actual 2024 total: <b>2,005</b> yards</div>
+
+
     <div class="track" style="height:30px"><div class="bar silver" style="width:100%"></div></div>
   </div>
+
   <div class="verdict" id="paceOut">784 yards. That is a normal total, but it is well below 2,005.</div>
   <p>Reaching 2,005 yards in 14 games would require about 25 carries per game at almost 6 yards per carry, with no bad weeks. The 2024 season was probably never going to repeat exactly. But falling to 521 yards is still a very large drop, and the team has not found another reliable source of that production.</p>
 </div>
 
 <div class="box shifted" style="max-width:690px">
+
+
 <h2 style="font-size:22px">4. third downs and the loop they create</h2>
 <p class="arial">The Eagles convert 34.4% of their third downs, which ranks 29th in the league. This stat connects to several other stats. Failed third downs lead to punts, punts put the defense back on the field, and a tired defense gives up more points. Then the offense is behind, so it throws more and runs less. That can make the next third downs longer.</p>
 <p class="arial">The other numbers support this. Plays per game fell from 67.6 to 61.1 to 58.7 over three years. Yards per play fell from 5.4 to 5.1 to 4.4. Time of possesion is about 26.6 minutes per game, which is 32nd in the league, meaning the other team usually has the ball for more than 33 minutes.</p>
 <p>This simulation has 10 drives. Each drive reaches a third down, and the result depends on the conversion rate on the slider. The thresholds are fixed, so the same rate always gives the same result. The real rate is 34.4%. A rate around 45% is closer to what good teams produce.</p>
 <input type="range" id="third" min="20" max="58" step="0.2" value="34.4">
+
 <p class="barlabel">third down conversion rate: <span id="thirdNum">34.4</span>%</p>
 <p id="dots" style="line-height:2.1"></p>
+
+
 <p class="small">K = drive kept alive, P = punt. Real drives are more complicated than this model.</p>
 <div class="verdict" id="thirdOut"></div>
+
+
 <p>At 34.4%, most of the drives end in punts. Each short drive gives the defense less rest and gives the opponent another possession. This helps explain why the team can be last in time of possession, last in total offense, and below average on defense at the same time. The numbers are connected to each other.</p>
 </div>
 
@@ -221,39 +258,53 @@ button:active{transform:translateY(1px)}
 
 <div class="box box2" style="padding:26px 20px 16px">
   <h2>5. the quarterbacks and the missing players</h2>
+
   <p>Jalen Hurts had his season ended by a blood clot diagnosis. That is obviously more important than football. On the field, it meant the Eagles moved to backup Tanner McKee and then to Joe Milton. Milton played reasonably well against Seattle on Dec 19, with 16 completions on 24 attempts for 235 yards, 1 touchdown, and 0 interceptions. They still lost the game, which suggests the quarterback was not the only issue.</p>
   <p style="font-size:18px">Hurts is still the team's passing leader with only 933 yards, even though he has not played in a long time.</p>
   <button onclick="qb('hurts')" style="padding:10px 18px">jalen hurts</button>
   <button onclick="qb('mckee')" class="alt" style="font-size:12.5px;border-radius:12px">tanner mckee</button>
   <button class="alt" onclick="qb('milton')" style="border-radius:0;padding:8px 22px">joe milton</button>
   <div class="verdict" id="qbOut">click a quarterback.</div>
+
+
   <p>Hurts was not the only important player missing. A.J. Brown was traded to New England. Lane Johnson, the longtime right tackle, retired. Jordan Davis was traded to Jacksonville. That is a top receiver, a franchise tackle, and a large defensive tackle, all gone in a short period.</p>
   <p>The coaching staff changed too. Sean Mannion is a first year play caller because Kellen Moore left after Super Bowl LIX. The team has had regular offensive coordinator changes since Shane Steichen left, and that probably makes it harder to keep the offense consistent.</p>
   <h3>team rating model (made up)</h3>
+
+
   <p>This model is made up, so the exact numbers should not be treated as real data. The starting point is a Super Bowl team rated 92 out of 100. Uncheck the players who left and the rating goes down.</p>
   <label class="check"><input type="checkbox" id="c1" checked onchange="rating()"> a.j. brown still on the team</label>
   <label class="check" style="font-size:14px"><input type="checkbox" id="c2" checked onchange="rating()"> lane johnson still protecting the qb</label>
   <label class="check"><input type="checkbox" id="c3" checked onchange="rating()"> jordan davis still in the middle of the defense</label>
+
   <label class="check" style="font-size:16px"><input type="checkbox" id="c4" checked onchange="rating()"> jalen hurts healthy and starting</label>
   <div class="barwrap">
     <div class="barlabel">team rating (made up): <b id="ratingNum">92</b> / 100</div>
     <div class="track" style="height:22px"><div class="bar" id="ratingBar" style="width:92%"></div></div>
   </div>
+
+
   <div class="verdict" id="ratingOut">92. this is the starting point.</div>
   <p>Unchecking all four gives a much weaker team. Even then, the model probably understates the effect, because the losses interact. A backup quarterback throwing to a weaker receiver group behind a weaker line is worse than each change would be on its own.</p>
 </div>
 
 <div class="box big-bars narrow" style="margin-left:auto">
 <h2 style="font-size:28px">6. turnovers</h2>
+
+
 <p>Takeaways can help a weak offense by giving it a short field. The 2026 Eagles defense has not produced many of them. They average about 0.6 to 0.7 takeaways per game, which is last or near last in the league depending on the week. The offense gives the ball away about 1.21 times per game.</p>
 <p>That means they lose the turnover battle by roughly half a turnover per game. Half a turnover sounds small, but it adds up over a season.</p>
 <p class="barlabel">takeaways per game: <span id="takeNum">0.7</span></p>
 <input type="range" id="take" min="0" max="2.5" step="0.1" value="0.7">
 <p class="barlabel">giveaways per game: <span id="giveNum">1.2</span></p>
+
+
 <input type="range" id="give" min="0" max="2.5" step="0.1" value="1.2">
 <div class="barwrap"><div class="barlabel">takeaways per game</div><div class="track"><div class="bar" id="takeBar" style="width:28%"></div></div></div>
 <div class="barwrap"><div class="barlabel">giveaways per game</div><div class="track"><div class="bar bad" id="giveBar" style="width:48%"></div></div></div>
 <div class="verdict" id="turnOut"></div>
+
+
 <p>Over 14 games, a margin of -0.5 per game is about -7 turnovers for the season. Those are extra possessions for the opponent, often with good field position. It also puts the defense back on the field again, which connects back to section 4.</p>
 <div class="sticky" style="max-width:520px;transform:rotate(-.5deg);font-size:15px;padding:16px">the quarterback has also been sacked 47 times. that makes the passing numbers easier to understand.</div>
 </div>
@@ -262,13 +313,19 @@ button:active{transform:translateY(1px)}
   <h2 style="font-size:25px">7. the colts game, dec 13</h2>
   <p>The Colts game is a useful example because most of the season's problems appeared in one game. It was at home, and the Eagles lost 27-0. The button below goes through the main stats one at a time.</p>
   <div class="scoreboard">
+
+
     <div class="teams">INDIANAPOLIS COLTS at PHILADELPHIA EAGLES</div>
     <div class="score">27 - 0</div>
     <div class="teams" style="font-size:12px">dec 13, 2026 - final</div>
   </div>
+
+
   <button onclick="nextStat()" style="font-size:15px;padding:10px 16px;border-radius:2px">show the next stat</button>
   <div class="verdict" id="miseryOut" style="font-size:17px">click the button to start.</div>
   <p id="miseryCount" class="thing"></p>
+
+
   <p>The time of possession was 19:13. Indianapolis had the ball for more than 40 minutes, so the Eagles offense was on the field for less than a third of the game. It is difficult to score in that situation, and in this game they did not score at all.</p>
   <p class="arial">One game does not prove everything by itself. But the third downs, rushing, and time of possession in this game all match the season averages.</p>
 </div>
@@ -277,23 +334,32 @@ button:active{transform:translateY(1px)}
 
 
 <div class="box skinny-bars">
+
+
 <h2 style="font-size:29px">8. Who is responsible?</h2>
 <p>Jason Kelce described it as shared responsibility, with head coach Nick Sirianni and general manager Howie Roseman carrying the most of it. He also said the offense is not getting as much out of its personnel as it can. Basically, the players should be better than the results, so the people in charge also need to be evaluated.</p>
 <p>The sliders below let you assign the blame yourself. The page converts the slider values into percentages. Because of rounding, the percentages might not add up to exactly 100.</p>
 <p class="barlabel">coaching / play calling</p>
 <input type="range" class="blame" id="b1" min="0" max="10" value="7">
 <p class="barlabel">injuries (hurts etc)</p>
+
 <input type="range" class="blame" id="b2" min="0" max="10" value="6">
 <p class="barlabel">roster departures (brown, johnson, davis)</p>
 <input type="range" class="blame" id="b3" min="0" max="10" value="7">
 <p class="barlabel">qb play</p>
+
+
 <input type="range" class="blame" id="b4" min="0" max="10" value="4">
 <p class="barlabel">the defense</p>
 <input type="range" class="blame" id="b5" min="0" max="10" value="5">
 <p class="barlabel">bad luck</p>
+
+
+
 <input type="range" class="blame" id="b6" min="0" max="10" value="2">
 <div id="blameBars" style="margin-top:14px"></div>
 <div class="verdict" id="blameOut"></div>
+
 <p>My own view is that coaching and roster construction are the largest factors. The injuries clearly hurt, but the offense was already declining in 2025 when more of the team was healthy. Trading the best receiver while the offensive line was getting weaker was also a decision, not just bad luck. The responsibility is shared, but it is not shared equally.</p>
 </div>
 
@@ -303,16 +369,22 @@ button:active{transform:translateY(1px)}
   <p class="barlabel">extra rushing yards per game: +<span id="fix1Num">0</span></p>
   <input type="range" id="fix1" min="0" max="90" step="5" value="0">
   <p class="barlabel">extra third down %: +<span id="fix2Num">0</span></p>
+
+
   <input type="range" id="fix2" min="0" max="20" step="1" value="0">
   <p class="barlabel">extra takeaways per game: +<span id="fix3Num">0.0</span></p>
   <input type="range" id="fix3" min="0" max="1.5" step="0.1" value="0">
   <div class="barwrap">
+
+
     <div class="barlabel">estimated wins (made up model): <b id="winsNum">4.0</b></div>
     <div class="track" style="height:38px"><div class="bar" id="winsBar" style="width:24%"></div></div>
   </div>
   <div class="verdict" id="fixOut">4 wins. that is the real total so far.</div>
   <p>Reaching 9 or 10 wins requires large improvements in all three areas. One slider is not enough, because one area is not the only problem. That is probably the main conclusion of the whole page.</p>
 </div>
+
+
 
 <div class="box narrow">
 <h2 style="font-size:27px">10. quiz (5 questions)</h2>
@@ -364,15 +436,8 @@ button:active{transform:translateY(1px)}
   <p style="font-size:16px">The result is a team that is last in total offense, 29th on third down, last in time of possession, and near last in takeaways. It scores 18.6 points per game and allows 26.1. Both units are below average, and they make each other worse through field position and time of possession. That is how a Super Bowl team can be 4-10 two years later.</p>
   <p>Some of this can be improved in one offseason. But it would probably require changes to the roster and the coaching staff, not just better health.</p>
   <br><br>
-  <div class="sticky" style="margin-top:0;max-width:360px">thanks for trying the sliders.</div>
-  <h3>sources (checked dec 20, 2026)</h3>
-  <ul class="small">
-    <li><a href="https://theeagleswire.usatoday.com/story/sports/nfl/eagles/2026/12/17/eagles-super-bowl-champions-2026-collapse-nick-sirianni/93268647007/">eagles wire: the collapse, sirianni, and the numbers behind it</a></li>
-    <li><a href="https://nflplayoffpass.com/team/philadelphia-eagles/">nfl playoff pass: record, standings, team stats through week 15</a></li>
-    <li><a href="https://www.essentiallysports.com/nfl-legends-news-jason-kelce-assigns-blame-for-eagles-struggles-this-season/">essentially sports: jason kelce on who is to blame</a></li>
-    <li>the team rating, drive simulation, blame percentages, and fix-it wins are made up models. the dated stats are the real ones.</li>
-  </ul>
-</div>
+
+
 
 </div>
 
@@ -407,19 +472,26 @@ document.getElementById("yrLabel").textContent=yr.value
 if(yr.value==2024){
 	document.getElementById("yrNote").textContent="(14-3, super bowl champs)"
 	document.getElementById("offNum").innerHTML="367.2"
+
+
 	document.getElementById("rushNum").innerHTML="179.3"
 	document.getElementById("defNum").innerHTML="278.4"
 	document.getElementById("offBar").style.width="92%"
+
+
 	document.getElementById("rushBar").style.width="90%"
 	document.getElementById("defBar").style.width="70%"
+
 	document.getElementById("yrOut").textContent="2024: the offense moved the ball, the run game was very strong, and the defense did not give up much. this is basically what a super bowl team looks like."
 }else if(yr.value==2025){
   document.getElementById("yrNote").textContent="(11-6, still good, cracks showing)"
 document.getElementById("offNum").innerHTML=311.2
     document.getElementById("rushNum").innerHTML=116.9
 document.getElementById("defNum").innerHTML=314.2
+
 document.getElementById("offBar").style.width=(311.2/4)+"%"
   document.getElementById("rushBar").style.width=(116.9/2)+"%"
+
 document.getElementById("defBar").style.width=(314.2/4)+"%"
 document.getElementById("yrOut").textContent="2025: still winning, but the offense was down 56 yards per game and rushing was down about 62. the warning signs were already there."
 }else{
@@ -427,8 +499,12 @@ document.getElementById("yrOut").textContent="2025: still winning, but the offen
 document.getElementById('offNum').innerHTML='265.9';
 document.getElementById('rushNum').innerHTML='92.2';
     document.getElementById('defNum').innerHTML='361.2';
+
+
 document.getElementById('offBar').style.width=(265.9/400*100)+'%';
 document.getElementById('rushBar').style.width='46%';
+
+
 document.getElementById('defBar').style.width='90%';
   document.getElementById('yrOut').textContent='2026: the offense is 32nd out of 32, rushing is under 100 yards per game, and the defense allowed about 361 per game through week 14.';
 }
@@ -506,19 +582,28 @@ if(pct>stuff[i]){keeps++;html+='<span class="dot keep">K</span>'}
 document.getElementById("dots").innerHTML=html
   let punts=10-keeps
 let top=18+pct*0.25
+
+
   if(pct<36){
+
 document.getElementById("thirdOut").textContent=keeps+" drives kept alive and "+punts+" punts out of 10. estimated time of possession is about "+top.toFixed(1)+" minutes. this is close to the actual 2026 rate."
 }else if(pct<45){
+
   document.getElementById("thirdOut").textContent=`${keeps} drives kept alive and ${punts} punts. estimated time of possession is about ${top.toFixed(1)} minutes.`
 }else{
+
+
 document.getElementById("thirdOut").textContent=keeps+" drives kept alive and "+punts+" punts. estimated time of possession is about "+top.toFixed(1)+" minutes, which is closer to a good offense."
 }
 }
+
 document.getElementById("third").oninput=thirdUpdate
 thirdUpdate()
 
 function qb(who){
 if(who=="hurts")document.getElementById("qbOut").innerHTML="jalen hurts: his season ended because of a blood clot diagnosis. he still leads the team with 933 passing yards."
+
+
   if(who=="mckee")document.getElementById("qbOut").innerHTML="tanner mckee: the backup who played after hurts went out. the offense did not improve much with him."
 if(who=="milton")document.getElementById("qbOut").innerHTML="joe milton: against seattle on dec 19 he was 16 of 24 for 235 yards, with 1 touchdown and 0 interceptions. they still lost 25-17."
 }
@@ -527,9 +612,13 @@ function rating(){
   let r=92
 if(!document.getElementById("c1").checked)r=r-9
   if(!document.getElementById("c2").checked)r-=8
+
+
 if(!document.getElementById("c3").checked)r-=6
   if(!document.getElementById("c4").checked)r=r-11
 document.getElementById("ratingNum").innerHTML=r
+
+
   document.getElementById("ratingBar").style.width=r+"%"
 if(r>=90)document.getElementById("ratingOut").textContent=r+". this is the starting point."
   else if(r>=75)document.getElementById("ratingOut").textContent=r+". probably still a playoff team. one or two losses can usually be covered."
@@ -543,10 +632,14 @@ let take=Number(document.getElementById("take").value)
   let give=Number(document.getElementById("give").value)
 document.getElementById("takeNum").innerHTML=take.toFixed(1)
   document.getElementById("giveNum").innerHTML=give.toFixed(1)
+
+
 document.getElementById("takeBar").style.width=(take*40)+"%"
   document.getElementById("giveBar").style.width=(give/2.5*100)+"%"
 let margin=take-give
   let season=Math.round(margin*14)
+
+
 if(margin<-0.2)document.getElementById("turnOut").innerHTML="margin: "+margin.toFixed(1)+" per game, or about "+season+" over 14 games."
   else if(margin<=0.2)document.getElementById("turnOut").innerHTML=`margin: ${margin.toFixed(1)} per game, or about ${season} over the season. this is basically even.`
 else document.getElementById("turnOut").innerHTML="margin: +"+margin.toFixed(1)+" per game, or about +"+season+" over the season."
@@ -569,6 +662,8 @@ function nextStat(){
   if(idx<misery.length){
 document.getElementById("miseryOut").innerHTML=misery[idx]
     idx++
+
+    
 document.getElementById("miseryCount").innerHTML="stat "+idx+" of "+misery.length
   }else{
 document.getElementById("miseryOut").innerHTML="that is the end of the list. final score was 27-0."
@@ -582,10 +677,14 @@ function blame(){
 let a=Number(document.getElementById("b1").value),b=Number(document.getElementById("b2").value),c=Number(document.getElementById("b3").value),d=Number(document.getElementById("b4").value),e=Number(document.getElementById("b5").value),f=Number(document.getElementById("b6").value)
   let total=a+b+c+d+e+f
 if(total==0)total=1
+
+
 let p1=Math.round(a/total*100),p2=Math.round(b/total*100),p3=Math.round(c/total*100),p4=Math.round(d/total*100),p5=Math.round(e/total*100),p6=Math.round(f/total*100)
   let max=Math.max(a,b,c,d,e,f)
 let top=""
   if(a==max)top="coaching / play calling"
+
+
 else if(b==max)top="injuries"
   else if(c==max)top="roster departures"
 else if(d==max)top="qb play"
@@ -596,9 +695,13 @@ h+=`<div class="barwrap"><div class="barlabel">coaching / play calling: <b>${p1}
   h+=`<div class="barwrap"><div class="barlabel">injuries: <b>${p2}%</b></div><div class="track"><div class="bar${b==max?' bad':''}" style="width:${p2}%"></div></div></div>`
 h+=`<div class="barwrap"><div class="barlabel">roster departures: <b>${p3}%</b></div><div class="track"><div class="bar${c==max?' bad':''}" style="width:${p3}%"></div></div></div>`
   h+=`<div class="barwrap"><div class="barlabel">qb play: <b>${p4}%</b></div><div class="track"><div class="bar${d==max?' bad':''}" style="width:${p4}%"></div></div></div>`
+
+
 h+=`<div class="barwrap"><div class="barlabel">the defense: <b>${p5}%</b></div><div class="track"><div class="bar${e==max?' bad':''}" style="width:${p5}%"></div></div></div>`
   h+=`<div class="barwrap"><div class="barlabel">bad luck: <b>${p6}%</b></div><div class="track"><div class="bar${f==max?' bad':''}" style="width:${p6}%"></div></div></div>`
 document.getElementById("blameBars").innerHTML=h
+
+
   document.getElementById("blameOut").textContent="largest factor in your version: "+top+" ("+Math.round(max/total*100)+"%). kelce also described it as shared, with sirianni and roseman carrying the most responsibility."
 }
 document.querySelectorAll(".blame").forEach(el=>el.oninput=blame)
@@ -608,6 +711,8 @@ function fixIt(){
   let rush=Number(document.getElementById("fix1").value)
 let third=Number(document.getElementById("fix2").value)
   let take=Number(document.getElementById("fix3").value)
+
+
 document.getElementById("fix1Num").innerHTML=rush
   document.getElementById("fix2Num").innerHTML=third
 document.getElementById("fix3Num").innerHTML=take.toFixed(1)
@@ -615,12 +720,16 @@ document.getElementById("fix3Num").innerHTML=take.toFixed(1)
 if(wins>14)wins=14
   document.getElementById("winsNum").innerHTML=wins.toFixed(1)
 document.getElementById("winsBar").style.width=(wins/17*100)+"%"
+
+
   if(wins<6)document.getElementById("fixOut").textContent=wins.toFixed(1)+" wins. small improvements are not enough here."
 else if(wins<9)document.getElementById("fixOut").textContent=wins.toFixed(1)+" wins. better, but probably still outside the playoffs."
   else document.getElementById("fixOut").textContent=wins.toFixed(1)+" wins. this is around playoff level, and it required large changes in several areas."
 }
 fix1.oninput=fixIt
 fix2.oninput=fixIt
+
+
 fix3.oninput=fixIt
 
 var done={}
@@ -629,6 +738,8 @@ function doQuiz(q,btn,correct){
 if(done[q])return
   done[q]=true
 if(correct){
+
+
   score++
 document.getElementById("qmsg"+q).innerHTML=" correct."
   btn.style.background="#004C54"
